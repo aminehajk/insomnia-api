@@ -1,0 +1,29 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039fc13e6826
+type: Request
+parentId: fld_af97cd1f3e1346c6adebcc23bc65216d
+modified: 1779984191240
+created: 1768924725766
+url: "{{ base_url }}/admin/projects/plan/artifact/95./stages"
+name: "[ADMIN] Get Artifact Stages"
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 1750
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

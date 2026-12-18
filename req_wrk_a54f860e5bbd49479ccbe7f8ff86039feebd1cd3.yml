@@ -1,0 +1,29 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039feebd1cd3
+type: Request
+parentId: fld_dbed513144264f65a48758cfbb7e34d9
+modified: 1776342447511
+created: 1768924720328
+url: "{{ base_url }}/services/{{ service_name }}/versions"
+name: Get Service Versions
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 9975
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

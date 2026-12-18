@@ -1,0 +1,30 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f59891bf0
+type: Request
+parentId: fld_94a77b5a70e64c71b0bfea050c832220
+modified: 1781860365190
+created: 1768924722266
+url: "{{ base_url }}/admin/terraform/{{ stage }}/workspaces/{{ workspace_id
+  }}/vars/"
+name: "[ADMIN] Fetch Workspace Variables"
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 5099.999618530273
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

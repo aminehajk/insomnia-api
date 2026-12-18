@@ -1,0 +1,37 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039fdd375ba9
+type: Request
+parentId: fld_d1f67339388e4c38bd07de98d81d6391
+modified: 1779983921101
+created: 1768924726981
+url: "{{ base_url }}/admin/allowed_teams/"
+name: "[ADMIN] Fetch Allowed Teams"
+description: ""
+method: GET
+body: {}
+parameters:
+  - name: page_number
+    disabled: true
+    value: "1"
+    id: pair_bc70f26967354e8e8346330b152b8015
+  - name: page_size
+    disabled: true
+    value: "20"
+    id: pair_0e4a570c4c684e318add60d93e531944
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 150
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

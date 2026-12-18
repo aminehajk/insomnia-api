@@ -1,0 +1,29 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f96acf36e
+type: Request
+parentId: fld_72d6b401756d49dc94a206494f296f44
+modified: 1779983154631
+created: 1768924721701
+url: "{{ base_url }}/projects/plan/88/"
+name: Get Plan
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 8200
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

@@ -1,0 +1,73 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f45dbadb2
+type: Request
+parentId: fld_01d814539c934f998682c9859dc369fa
+modified: 1781013444874
+created: 1768924721837
+url: "{{ base_url }}/projects/"
+name: Fetch Projects
+description: ""
+method: GET
+body: {}
+parameters:
+  - name: name
+    disabled: true
+    value: ""
+    id: pair_1e780d386a5348b39904df651da6d423
+  - name: responsible_robin_name
+    disabled: true
+    value: "null"
+    id: pair_86619a40d5a24e7891430be57caa3525
+  - name: suffix
+    disabled: true
+    value: "null"
+    id: pair_7f2c2b69236147d995356657497c12c3
+  - name: administration_group
+    disabled: true
+    value: ""
+    id: pair_835edf9a075e4336bf5667f73d4c9666
+  - name: distribution_list
+    disabled: true
+    value: "null"
+    id: pair_0a11dd79e6bd49659aa3c48f8da9d9f3
+  - name: ad_organizational_unit
+    disabled: true
+    value: "null"
+    id: pair_eccf0d77a5784d88979459eccdb3dd1d
+  - name: ci_service_account
+    disabled: true
+    value: "null"
+    id: pair_bf5d8aef05054d8da07da16fee462b64
+  - name: project_type
+    disabled: true
+    value: APP
+    id: pair_91fea7d6e0bf492aaa6a2ed295d84a13
+  - name: deleted
+    disabled: true
+    value: "false"
+    id: pair_8173608de90648e4bf242aa00142aed6
+  - name: page_number
+    disabled: true
+    value: "1"
+    id: pair_6d750f247cd64bbab2fb411a7d267662
+  - name: page_size
+    disabled: true
+    value: "5"
+    id: pair_121ca43d9b7840fa90de519988b5ce9b
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 7487.5
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

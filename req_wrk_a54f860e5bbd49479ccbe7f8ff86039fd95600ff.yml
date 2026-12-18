@@ -1,0 +1,29 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039fd95600ff
+type: Request
+parentId: fld_01d814539c934f998682c9859dc369fa
+modified: 1774972245828
+created: 1768924721721
+url: "{{ base_url }}/projects/40"
+name: Get Project
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 7506.25
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

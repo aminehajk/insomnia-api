@@ -1,0 +1,27 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f8cf94dd7
+type: Request
+parentId: fld_d1f67339388e4c38bd07de98d81d6391
+modified: 1779983934699
+created: 1768924726838
+url: "{{ base_url }}/admin/allowed_teams/{{ code }}"
+name: "[ADMIN] Get Allowed Team"
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+metaSortKey: 250
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

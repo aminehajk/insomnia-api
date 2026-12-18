@@ -1,0 +1,33 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f086b6753
+type: Request
+parentId: fld_6e87d8125d3a43509858dcbab4c4c1e1
+modified: 1779983980411
+created: 1768924723396
+url: "{{ base_url }}/admin/teams/{{ astro_team_name }}/services"
+name: "[ADMIN] Update Team Services"
+description: ""
+method: PUT
+body: {}
+parameters:
+  - name: services
+    disabled: false
+    value: "null"
+    id: pair_19e3479276fc423fb99e695975994806
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 4750
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

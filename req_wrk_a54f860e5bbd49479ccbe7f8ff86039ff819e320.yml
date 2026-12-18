@@ -1,0 +1,32 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039ff819e320
+type: Request
+parentId: fld_94a77b5a70e64c71b0bfea050c832220
+modified: 1781860431566
+created: 1768924722495
+url: "{{ base_url }}/admin/terraform/{{ stage }}/runs/{{ run_id }}/cancel"
+name: "[ADMIN] Cancel Run"
+description: ""
+method: POST
+body: {}
+parameters:
+  - name: comment
+    disabled: false
+    value: string
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 5099.993896484375
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

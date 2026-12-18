@@ -1,0 +1,29 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039fa663d9c5
+type: Request
+parentId: fld_72d5dd3ee5934c8db5bbdcddd3d9e03e
+modified: 1769009248724
+created: 1768924721690
+url: "{{ base_url }}/projects/plan/{{ plan_id }}/build"
+name: Build Artifact
+description: ""
+method: POST
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  redirectUrl: localhost
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  scope: "{{ _.scope }}"
+metaSortKey: 7560.9375
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

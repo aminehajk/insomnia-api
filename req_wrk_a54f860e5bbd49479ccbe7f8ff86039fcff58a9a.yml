@@ -1,0 +1,21 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039fcff58a9a
+type: Request
+parentId: fld_1000edc5b4904b44b86aa28a13faa109
+modified: 1768970749126
+created: 1768924719474
+url: "{{ base_url }}/status/vault"
+name: Get Vault Status
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication: {}
+metaSortKey: 10900
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

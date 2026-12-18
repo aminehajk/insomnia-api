@@ -1,0 +1,45 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039ffe4349e7
+type: Request
+parentId: fld_91179d0ed0e14265a4b9e52e07d0bfa3
+modified: 1779984053189
+created: 1768924724132
+url: "{{ base_url }}/admin/services/{{ service_id }}"
+name: "[ADMIN] Update Service"
+description: ""
+method: PUT
+body:
+  mimeType: application/json
+  text: |-
+    {
+      "stage": "string",
+      "pipeline": "string",
+      "tool": "string",
+      "platform": "string",
+      "name": "string",
+      "category": "string",
+      "owner_team_name": "string",
+      "version": "string",
+      "input_form": null,
+      "artifactory_url": "string"
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 3543.75
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

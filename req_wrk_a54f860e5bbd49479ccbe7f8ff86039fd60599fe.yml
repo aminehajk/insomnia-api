@@ -1,0 +1,43 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039fd60599fe
+type: Request
+parentId: fld_94a77b5a70e64c71b0bfea050c832220
+modified: 1781860341233
+created: 1768924722214
+url: "{{ base_url }}/admin/terraform/{{ stage }}/workspaces/{{ workspace_id
+  }}/vars/"
+name: "[ADMIN] Create Workspace Variable"
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: |-
+    {
+      "description": null,
+      "hcl": true,
+      "sensitive": true,
+      "value": "string",
+      "service": "string",
+      "name": "string",
+      "category": "terraform"
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 5099.999809265137
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

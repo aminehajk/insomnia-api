@@ -1,0 +1,35 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039fe208b97e
+type: Request
+parentId: fld_90d4b20825f044e882b9fc611792cb5a
+modified: 1779984166189
+created: 1768924726065
+url: "{{ base_url }}/admin/projects/plan/80/artifacts"
+name: "[ADMIN] Fetch Artifacts"
+description: ""
+method: GET
+body: {}
+parameters:
+  - name: page_number
+    disabled: true
+    value: "1"
+  - name: page_size
+    disabled: true
+    value: "20"
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 1250
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

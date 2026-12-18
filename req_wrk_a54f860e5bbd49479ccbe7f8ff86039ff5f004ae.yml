@@ -1,0 +1,21 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039ff5f004ae
+type: Request
+parentId: fld_1000edc5b4904b44b86aa28a13faa109
+modified: 1781601213091
+created: 1768924719616
+url: "{{ base_url }}/status/terraform/SSIT"
+name: Get Terraform Status Stage
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication: {}
+metaSortKey: 10950
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

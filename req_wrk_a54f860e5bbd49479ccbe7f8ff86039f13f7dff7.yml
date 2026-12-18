@@ -1,0 +1,47 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f13f7dff7
+type: Request
+parentId: fld_91179d0ed0e14265a4b9e52e07d0bfa3
+modified: 1780674644136
+created: 1768924724579
+url: "{{ base_url }}/admin/services/"
+name: "[ADMIN] Create Service"
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: >-
+    {
+      "stage": "PRD",
+      "pipeline": "internal-terraform",
+      "tool": "TERRAFORM",
+      "platform": "Virtual machine",
+      "name": "rhel9.3P30",
+      "category": "Compute",
+      "owner_team_name": "3P30",
+      "version": "1.2.6",
+      "input_form": [
+        {}
+      ],
+      "artifactory_url": "https://repo.cm-cic.fr/artifactory/internal-terraform-prd/ei-cloud/cris-rhel/vra/1.2.6.zip"
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 3500
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

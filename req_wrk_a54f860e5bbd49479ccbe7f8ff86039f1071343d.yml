@@ -1,0 +1,32 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f1071343d
+type: Request
+parentId: fld_2bbd0bac474041e19ad34712a916e677
+modified: 1779984138323
+created: 1768924726435
+url: "{{ base_url }}/admin/projects/{{ project_id }}/plan"
+name: "[ADMIN] Create Plan"
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: |-
+    [
+      {
+        "id": 0,
+        "count": 1
+      }
+    ]
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+    id: pair_4fd5c3401e1b427bbcc9d2c204e78e63
+authentication: {}
+metaSortKey: 1000
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

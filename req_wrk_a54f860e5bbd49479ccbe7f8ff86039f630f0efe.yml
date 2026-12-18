@@ -1,0 +1,41 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f630f0efe
+type: Request
+parentId: fld_d75dbf07f56e4c599a5a4a2fd4082ce9
+modified: 1781684243991
+created: 1768924724904
+url: "{{ base_url }}/admin/robins/"
+name: "[ADMIN] Fetch Robin Applications"
+description: ""
+method: GET
+body: {}
+parameters:
+  - name: team
+    disabled: true
+    value: "null"
+    id: pair_8614161dc0274bd6a24fb14a7b096be3
+  - name: page_number
+    disabled: true
+    value: "3"
+    id: pair_dce34822d491440b827f939312c14b80
+  - name: page_size
+    disabled: true
+    value: "6"
+    id: pair_87f77f4c2f6b44fea42fe91b5b1b0605
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 3050
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

@@ -1,0 +1,44 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f48f79996
+type: Request
+parentId: fld_01d814539c934f998682c9859dc369fa
+modified: 1781859608123
+created: 1768924721716
+url: "{{ base_url }}/projects/{{ project_id }}"
+name: Update Project
+description: ""
+method: PUT
+body:
+  mimeType: application/json
+  text: |-
+    {
+      "type": "string",
+      "suffix": "string",
+      "description": "string",
+      "administration_group": "string",
+      "distribution_list": "string",
+      "ad_organizational_unit": "string",
+      "ci_service_account": "string",
+      "responsible_team_name": "string",
+      "responsible_robin_name": "string"
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 7509.375
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

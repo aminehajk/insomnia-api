@@ -1,0 +1,35 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f401686fc
+type: Request
+parentId: fld_678161736ec6403ca9abe5e6de89926e
+modified: 1774961058993
+created: 1768924720856
+url: "{{ base_url }}/projects/plan/artifact/75/archives"
+name: Fetch Archives
+description: ""
+method: GET
+body: {}
+parameters:
+  - name: page_number
+    disabled: true
+    value: "1"
+  - name: page_size
+    disabled: true
+    value: "20"
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 9300
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

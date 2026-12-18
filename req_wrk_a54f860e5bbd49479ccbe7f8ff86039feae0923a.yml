@@ -1,0 +1,38 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039feae0923a
+type: Request
+parentId: fld_d75dbf07f56e4c599a5a4a2fd4082ce9
+modified: 1779984019153
+created: 1768924724671
+url: "{{ base_url }}/admin/robins/{{ robin_name }}"
+name: "[ADMIN] Update Robin"
+description: ""
+method: PUT
+body:
+  mimeType: application/json
+  text: |-
+    {
+      "name": "string",
+      "description": "string",
+      "astro_team_name": "string"
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 3087.5
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global
