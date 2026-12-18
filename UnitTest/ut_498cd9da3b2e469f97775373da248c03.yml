@@ -1,0 +1,50 @@
+_id: ut_498cd9da3b2e469f97775373da248c03
+type: UnitTest
+parentId: uts_a8fc549f383b40729012c328fcd1f855
+modified: 1780050407872
+created: 1779977846627
+requestId: req_3e0f9520652144989ff8e83176a6ded4
+name: nr-full_validate
+code: |-
+  // ======================================================
+  // 1. PRÉPARATION DES VARIABLES
+  // PATH
+  const path = `/api/projects/plan/artifact/${global.artifactid}/validate`;
+  console.log('📍 Chemin:', path);
+
+  // ======================================================
+  // 2. DÉFINITION DU BODY
+  const bodyStr= null;
+  console.log('📦 Body envoyé:', bodyStr);
+  const contentLength = bodyStr ? Buffer.byteLength(bodyStr) : 0;
+
+  // ======================================================
+  // 3. EXÉCUTION
+  const r = await global.httpsRequest(
+  	global.baseurl,
+  	path,
+  	{
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/json',
+  			'Authorization': `Bearer ${global.accessToken}`,
+  			'Content-Length': contentLength
+  		}
+  	},
+  	bodyStr
+  );
+  console.log('🔢 Status:', r.status);
+  const body = JSON.parse(r.data);
+  console.log('📥 Response:', JSON.stringify(body, null, 2));
+
+  // ======================================================
+  // 4. ASSERTION
+  if (r.status === 200 && body.version) {
+      global.version = body.version;
+  		console.log('✅ Version:', global.version);
+      expect(r.status).to.equal(200);
+  } else {
+      // Affiche l'erreur précise pour débogage
+      console.error('❌ Erreur:', JSON.stringify(body));
+      expect(r.status).to.equal(200); 
+  }

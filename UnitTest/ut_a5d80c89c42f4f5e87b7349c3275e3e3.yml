@@ -1,0 +1,136 @@
+_id: ut_a5d80c89c42f4f5e87b7349c3275e3e3
+type: UnitTest
+parentId: uts_8ea50c6d288c45b88ce292fdb9920982
+modified: 1781855555870
+created: 1781854915887
+requestId: null
+name: POST Allowed_teams
+code: >-
+  // ======================================================
+
+  // 1. PRÉPARATION DES VARIABLES
+
+  const alloweb_teams = [
+     {"name":"3P30"},
+     {"name":"3P40"},
+  ]
+
+  // ------------------------------------------------------
+
+  const path = `/api/admin/allowed_teams/`;
+
+  console.log('📍 Chemin:', path);
+
+
+  const existingAllowedTeams = global.existing_allowed_teams;
+
+  const itemsToInsert = alloweb_teams || []; // Récupère les items depuis Insomnia (JSON global ou variable)
+
+  const results = [];
+
+
+  // Fonction utilitaire pour déterminer le statut initial (406 si existe, 201 si non)
+
+  function checkExistence(item) {
+      return existingAllowedTeams.some(r => r.name === item.code);
+  }
+
+  function wasAlreadyKnown(item) {
+      return existingAllowedTeams.some(r => r.name === item.code);
+  }
+
+  // ======================================================
+
+  // 2. DÉFINITION DU BODY
+
+  console.log(`📦 Nombre d'items à insérer: ${itemsToInsert.length}`);
+
+
+  // ======================================================
+
+  // 3. EXÉCUTION (Boucle sur les items)
+
+  for (const [index, item] of itemsToInsert.entries()) {
+      console.log(`\n🔹 Insertion #${index + 1}: ${item.code}`);
+      
+      // Construction du body
+      const bodyObj = {
+          code: item.name
+      };
+      
+      const bodyStr = JSON.stringify(bodyObj);
+      const contentLength = Buffer.byteLength(bodyStr);
+      
+      // Appel API
+      const r = await global.httpsRequest(
+          global.baseurl,
+          path,
+          {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${global.accessToken}`,
+                  'Content-Length': contentLength
+              }
+          },
+          bodyStr
+      );
+      
+      const body = r.data ? JSON.parse(r.data) : {};
+      
+      // Log détaillé
+      console.log(`🔢 Status: ${r.status}`);
+      console.log('📥 Response:', JSON.stringify(body, null, 2));
+      
+      // LOGIQUE DE PASSAGE : 201 (OK) OU 406 (Déjà là = OK)
+      const isSuccess = r.status === 201 || r.status === 406;
+      const reason = isSuccess ? (r.status === 201 ? 'Créé' : 'Déjà existant') : 'Inconnu';
+      
+      results.push({
+          index,
+          code: item.code,
+          status: r.status,
+          passed: isSuccess,
+          reason,
+          body
+      });
+  }
+
+
+  // ======================================================
+
+  // 4. ASSERTION GLOBALE
+
+  const total = results.length;
+
+  const passed = results.filter(r => r.passed).length;
+
+  const failed = results.filter(r => !r.passed).length;
+
+
+  console.log(`\n========================================`);
+
+  console.log(`🏁 Résultats du test: ${passed}/${total} réussis`);
+
+  console.log(`========================================\n`);
+
+
+  results.forEach(r => {
+      const statusIcon = r.passed ? '✅' : '❌';
+      console.log(`${statusIcon} #${r.index + 1} ${r.code} - ${r.reason}`);
+      if (!r.passed) {
+          console.log(`   Réponse: ${JSON.stringify(r.body)}`);
+      }
+  });
+
+
+  // Assertion finale globale
+
+  if (failed === 0 && total > 0) {
+      console.log('✅ Tous les insertions ont réussi (créés ou existants) !');
+      // On ne vérifie pas le statut exact, juste que le count match
+      expect(results.length).to.equal(passed); 
+  } else {
+      console.error(`❌ ${failed} insertion(s) ont échoué sur ${total}`);
+      expect(passed).to.equal(total);
+  }

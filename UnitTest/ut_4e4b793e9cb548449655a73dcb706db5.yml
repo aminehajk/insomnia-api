@@ -1,0 +1,126 @@
+_id: ut_4e4b793e9cb548449655a73dcb706db5
+type: UnitTest
+parentId: uts_a8fc549f383b40729012c328fcd1f855
+modified: 1780056449395
+created: 1779976461910
+requestId: req_85d40caa59bd4baeb35dc9a8d0313973
+name: nr-full_get-token
+code: >-
+  const https = require('https');
+
+  // ======================================================
+
+  // 1. DÉFINITION DES FONCTIONS GLOBALES
+
+  global.httpsRequest = (hostname, path, options, bodyStr) => {
+  	return new Promise((resolve, reject) => {
+  		const req = https.request({
+  			hostname:             hostname,
+  			path:                 path,
+  			method:               options.method || 'GET',
+  			headers:              options.headers || {},
+  			rejectUnauthorized:   false
+  		}, (res) => {
+  			let data = '';
+  			res.on('data',chunk => data += chunk);
+  			res.on('end',()=>resolve({status:res.statusCode,data}));
+  		});
+  		
+  		req.on('error',reject);
+  		if (bodyStr) req.write(bodyStr);
+  		req.end();
+  	});
+  };
+
+  global.extractPrefix = (json1) => {
+    const prefixes = json1[0].variables.map(v => {
+      const { name } = v.service_variable;
+      const { label } = v;
+      const prefix = name.slice(0, name.length - label.length - 1);
+
+      // Vérification : reconstruire et comparer
+      if (`${prefix}-${label}` !== name) {
+        console.warn(`Incohérence détectée : name="${name}", label="${label}", prefix="${prefix}"`);
+      }
+
+      return prefix;
+    });
+
+    const unique = [...new Set(prefixes)];
+    if (unique.length > 1) {
+      console.warn('Plusieurs préfixes détectés :', unique);
+    }
+
+    return unique[0];
+  };
+
+  // ======================================================
+
+  // 2. DÉFINITION DES FONCTIONS 
+
+  const definetimestamp = () => {
+  	const now = new Date();
+  	const MM = String(now.getMonth()+1).padStart(2,'0');
+  	const JJ = String(now.getDate()).padStart(2,'0');
+  	const hh = String(now.getHours()).padStart(2,'0');
+  	const mm = String(now.getMinutes()).padStart(2,'0');
+  	const ss = String(now.getSeconds()).padStart(2,'0');
+  	//return `${MM}${JJ}-${hh}${mm}`;
+  	return `${MM}${JJ}-${hh}${mm}${ss}`;
+  };
+
+  const definesuffix = () => {
+  	const now = new Date();
+  	const JJ = String(now.getDate()).padStart(2,'0');
+  	const hh = String(now.getHours()).padStart(2,'0');
+  	const mm = String(now.getMinutes()).padStart(2,'0');
+  	return `inso${JJ}${hh}${mm}`;
+  }
+
+
+  // ======================================================
+
+  // 3. PARAMETRES TECHNIQUES GLOBAUX
+
+  global.baseurl = 'cmpe-r-cmpe.apps.dsit-0it11c-000.cloud.cm-cic.fr';
+
+
+  // ======================================================
+
+  // 4. PARAMETRES FONCTIONNELS GLOBAUX
+
+  global.timestp = `${definetimestamp()}`;
+
+  global.suffix = `${definesuffix()}`;
+
+  global.robin = 'VANO';
+
+  global.team = '3P30';
+
+
+  // ======================================================
+
+  // 5. EXÉCUTION
+
+  const r = await insomnia.send();
+
+  console.log('🔢 Status:', r.status);
+
+  const body = JSON.parse(r.data);
+
+  console.log('📥 Response:', JSON.stringify(body, null, 2));
+
+
+  // ======================================================
+
+  // 4. ASSERTION
+
+  if (r.status === 200 && body.access_token) {
+  		global.accessToken= body.access_token;
+  		console.log('✅ Token obtenu: ', !!global.accessToken);
+      expect(r.status).to.equal(200);
+  } else {
+      // Affiche l'erreur précise pour débogage
+      console.error('❌ Erreur:', JSON.stringify(body));
+      expect(r.status).to.equal(200); 
+  }

@@ -1,0 +1,91 @@
+_id: ut_c6b0e02a1ed74a4eb50e862fe0abb711
+type: UnitTest
+parentId: uts_8ea50c6d288c45b88ce292fdb9920982
+modified: 1781856039207
+created: 1781796218514
+requestId: null
+name: GET Existing Robins
+code: >-
+  // {
+
+  //   "type": "APP",
+
+  //   "suffix": "Test_prj_003",
+
+  //   "description": "Test prj 003",
+
+  //   "administration_group": "ADMIN_3P30",
+
+  // 	"distribution_list": "ldeidpptec3p30", 
+
+  //   "ad_organizational_unit": "OU=SERVERS,OU=CATALOG-CLOUD,OU=SYSTEME,DC=CM-CIC,DC=FR",
+
+  //   "ci_service_account": "EI_CICD_VANO",
+
+  // 		"responsible_team_name": "3P30",
+
+  //   "responsible_robin_name": "CMPE"
+
+  // }
+
+
+  // ======================================================
+
+  // 1. PRÉPARATION DES VARIABLES
+
+  // PATH
+
+  const path = `/api/admin/robins/`;
+
+  console.log('📍 Chemin:', path);
+
+
+  // ======================================================
+
+  // 2. DÉFINITION DU BODY
+
+  const bodyStr= null;
+
+  console.log('📦 Body envoyé:', bodyStr);
+
+  const contentLength = bodyStr ? Buffer.byteLength(bodyStr) : 0;
+
+
+  // ======================================================
+
+  // 3. EXÉCUTION
+
+  const r = await global.httpsRequest(
+  	global.baseurl,
+  	path,
+  	{
+  		method: 'GET',
+  		headers: {
+  			'Content-Type': 'application/json',
+  			'Authorization': `Bearer ${global.accessToken}`,
+  			'Content-Length': contentLength
+  		}
+  	},
+  	bodyStr
+  );
+
+  console.log('🔢 Status:', r.status);
+
+  const body = JSON.parse(r.data);
+
+  //console.log('📥 Response:', JSON.stringify(body, null, 2));
+
+
+  // ======================================================
+
+  // 4. ASSERTION
+
+  if (r.status === 200 && body) {
+  		global.existing_robins=body;
+  		console.log('✅ Robins récupérés. Quantité:', Array.isArray(body) ? body.length : 'Objet');
+      console.log('📝 Détail:', JSON.stringify(body, null, 2));
+  } else {
+      // Affiche l'erreur précise pour débogage
+      console.error('❌ Erreur:', JSON.stringify(body));
+      expect(r.status).to.equal(200); 
+  }

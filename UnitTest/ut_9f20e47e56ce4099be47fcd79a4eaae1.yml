@@ -1,0 +1,190 @@
+_id: ut_9f20e47e56ce4099be47fcd79a4eaae1
+type: UnitTest
+parentId: uts_a8fc549f383b40729012c328fcd1f855
+modified: 1780051316116
+created: 1779976766837
+requestId: req_353b44cc384c40c6b5ed461ff682e15c
+name: nr-full_create-archive
+code: >-
+  // {
+
+  // "rhel9_0-deployment_name" : "test-ssit-090403", 
+
+  // "rhel9_0-project" : "r-vano", 
+
+  // "rhel9_0-deployment_description" : "", 
+
+  // "rhel9_0-justification" : "RU000000", 
+
+  // "rhel9_0-generaldata" : {
+
+  //   "app_team": "3P30",
+
+  //   "app_robin": "VANO",
+
+  //   "iac_project_name": "test_jhs_090403"
+
+  // }, 
+
+  // "rhel9_0-cpu" : "2", 
+
+  // "rhel9_0-ram" : "4",  
+
+  // "rhel9_0-image" : "rhel9", 
+
+  // "rhel9_0-suffix" : "cmpe090403", 
+
+  // "rhel9_0-vmdesc" : "ssit 0904-003", 
+
+  // "rhel9_0-perimeter" : "bank", 
+
+  // "rhel9_0-zone" : "02_lin##02_vano_intranet", 
+
+  // "rhel9_0-az" : "stretch", 
+
+  // "rhel9_0-subzone" : "", 
+
+  // "rhel9_0-exposition" : "intranet", 
+
+  // "rhel9_0-isolation" : "null", 
+
+  // "rhel9_0-ip_address" : "", 
+
+  // "rhel9_0-storage_type" : "default", 
+
+  // "rhel9_0-storage_policy" : "", 
+
+  // "rhel9_0-storage_size" : 50, 
+
+  // "rhel9_0-tags" : [], 
+
+  // "rhel9_0-bigfix" : "BIGFIX-3o30-push-manually", 
+
+  // "rhel9_0-bem" : "no supervision", 
+
+  // "rhel9_0-sla" : "none", 
+
+  // "rhel9_0-region_origin" : "", 
+
+  // "rhel9_0-placement_type" : "", 
+
+  // "rhel9_0-placement_strategy" : "", 
+
+  // "rhel9_0-location_criteria" : [], 
+
+  // "rhel9_0-connectivity_criteria" : [], 
+
+  // "rhel9_0-storage_criteria" : [] 
+
+  // }
+
+
+  // ======================================================
+
+  // 1. PRÉPARATION DES VARIABLES
+
+  global.stack = 'SDEV';
+
+  // PATH
+
+  const path = `/api/projects/plan/artifact/${global.artifactid}/create/${global.stack}`;
+
+  console.log('📍 Chemin:', path);
+
+
+  // ======================================================
+
+  // 2. DÉFINITION DU BODY
+
+  const bodyStr= JSON.stringify({
+      [`${global.prefix}-deployment_name`] : `test-cmpe-inso-${global.stack}-${global.timestp}`, 
+      [`${global.prefix}-project`] : `r-${global.robin.toLowerCase()}`, 
+      [`${global.prefix}-deployment_description`] : '', 
+      [`${global.prefix}-justification`] : 'RU000000', 
+      [`${global.prefix}-generaldata`] : {
+      'app_team': `${global.team}`,
+      'app_robin': `${global.robin.toUpperCase()}`,
+      'iac_project_name': `${global.projectname}`
+      }, 
+      [`${global.prefix}-cpu`] : '2', 
+      [`${global.prefix}-ram`] : '4',  
+      [`${global.prefix}-image`] : 'rhel9', 
+      [`${global.prefix}-suffix`] : `${global.suffix}`, 
+      [`${global.prefix}-vmdesc`] : `CMPE - test inso ${global.timestp}`, 
+      [`${global.prefix}-perimeter`] : 'bank', 
+      [`${global.prefix}-zone`] : `02_lin##02_${global.robin.toLowerCase()}_intranet`, 
+      [`${global.prefix}-az`] : 'stretch', 
+      [`${global.prefix}-subzone`] : '', 
+      [`${global.prefix}-exposition`] : 'intranet', 
+      [`${global.prefix}-isolation`] : 'null', 
+      [`${global.prefix}-ip_address`] : '', 
+      [`${global.prefix}-storage_type`] : 'default', 
+      [`${global.prefix}-storage_policy`] : '', 
+      [`${global.prefix}-storage_size`] : 50, 
+      [`${global.prefix}-tags`] : [], 
+      [`${global.prefix}-bigfix`] : 'BIGFIX-3o30-push-manually', 
+      [`${global.prefix}-bem`] : 'no supervision', 
+      [`${global.prefix}-sla`] : 'none', 
+      [`${global.prefix}-region_origin`] : '', 
+      [`${global.prefix}-placement_type`] : '', 
+      [`${global.prefix}-placement_strategy`] : '', 
+      [`${global.prefix}-location_criteria`] : [], 
+      [`${global.prefix}-connectivity_criteria`] : [], 
+      [`${global.prefix}-storage_criteria`] : [] 
+  });
+
+  console.log('📦 Body envoyé:', bodyStr);
+
+  const contentLength = bodyStr ? Buffer.byteLength(bodyStr) : 0;
+
+
+  // ======================================================
+
+  // 3. EXÉCUTION
+
+  const r = await global.httpsRequest(
+  	global.baseurl,
+  	path,
+  	{
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/json',
+  			'Authorization': `Bearer ${global.accessToken}`,
+  			'Content-Length': contentLength
+  		}
+  	},
+  	bodyStr
+  );
+
+  console.log('🔢 Status:', r.status);
+
+  const body = JSON.parse(r.data);
+
+  console.log('📥 Response:', JSON.stringify(body, null, 2));
+
+
+  // ======================================================
+
+  // 4. ASSERTION
+
+  if (r.status === 200 && body.id) {
+      global.archiveid = body.id;
+  		console.log('✅ Archiveid:', global.archiveid);
+      expect(r.status).to.equal(200);
+  } else {
+      // Affiche l'erreur précise pour débogage
+      console.error('❌ Erreur:', JSON.stringify(body));
+      expect(r.status).to.equal(200); 
+  }
+
+
+
+  const AlreadyExisting = false;
+
+  if (AlreadyExisting) {
+  	expect(r.status).to.equal(406);	
+  } else {
+  	expect(r.status).to.equal(200);	
+  }
+
+  console.log('Status reçu:',r.status);

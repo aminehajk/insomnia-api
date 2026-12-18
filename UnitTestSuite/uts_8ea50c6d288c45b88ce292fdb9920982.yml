@@ -1,0 +1,6 @@
+_id: uts_8ea50c6d288c45b88ce292fdb9920982
+type: UnitTestSuite
+parentId: wrk_a54f860e5bbd49479ccbe7f8ff86039f
+modified: 1781794880703
+created: 1781792334412
+name: INIT - New stack configuration [idempotent]

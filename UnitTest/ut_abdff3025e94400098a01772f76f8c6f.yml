@@ -1,0 +1,103 @@
+_id: ut_abdff3025e94400098a01772f76f8c6f
+type: UnitTest
+parentId: uts_a8fc549f383b40729012c328fcd1f855
+modified: 1780856927055
+created: 1779976513268
+requestId: req_6359ce1bfe784659a5fc09b7e59ccb0b
+name: nr-full_create-project
+code: >-
+  // {
+
+  //   "type": "APP",
+
+  //   "suffix": "Test_prj_003",
+
+  //   "description": "Test prj 003",
+
+  //   "administration_group": "ADMIN_3P30",
+
+  // 	"distribution_list": "ldeidpptec3p30", 
+
+  //   "ad_organizational_unit": "OU=SERVERS,OU=CATALOG-CLOUD,OU=SYSTEME,DC=CM-CIC,DC=FR",
+
+  //   "ci_service_account": "EI_CICD_VANO",
+
+  // 		"responsible_team_name": "3P30",
+
+  //   "responsible_robin_name": "CMPE"
+
+  // }
+
+
+  // ======================================================
+
+  // 1. PRÉPARATION DES VARIABLES
+
+  // PATH
+
+  const path = `/api/projects/`;
+
+  console.log('📍 Chemin:', path);
+
+
+  // ======================================================
+
+  // 2. DÉFINITION DU BODY
+
+  const bodyStr= JSON.stringify({
+  	type: 'ROBIN',
+  	suffix: `tst_inso_${global.timestp}`,
+  	description: `Test insomnia ${global.timestp}`,
+  	administration_group: `ADMIN_${global.team.toUpperCase()}`,
+  	distribution_list: `ldeidpptec${global.team.toLowerCase()}`, 
+  	ad_organizational_unit: 'OU=SERVERS,OU=CATALOG-CLOUD,OU=SYSTEME,DC=CM-CIC,DC=FR',
+  	ci_service_account: `EI_CICD_${global.robin.toUpperCase()}`,
+  	responsible_team_name: `${global.team.toUpperCase()}`,
+  	responsible_robin_name: `${global.robin.toUpperCase()}`
+  });
+
+  console.log('📦 Body envoyé:', bodyStr);
+
+  const contentLength = bodyStr ? Buffer.byteLength(bodyStr) : 0;
+
+
+  // ======================================================
+
+  // 3. EXÉCUTION
+
+  const r = await global.httpsRequest(
+  	global.baseurl,
+  	path,
+  	{
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/json',
+  			'Authorization': `Bearer ${global.accessToken}`,
+  			'Content-Length': Buffer.byteLength(bodyStr)
+  		}
+  	},
+  	bodyStr
+  );
+
+  console.log('🔢 Status:', r.status);
+
+  const body = JSON.parse(r.data);
+
+  console.log('📥 Response:', JSON.stringify(body, null, 2));
+
+
+  // ======================================================
+
+  // 4. ASSERTION
+
+  if (r.status === 201 && body.id) {
+  		global.projectid = body.id;
+  		global.projectname = body.name;
+  		console.log('✅ ProjectId:', global.projectid);
+  		console.log('✅ ProjectName:', global.projectname);
+      expect(r.status).to.equal(201);
+  } else {
+      // Affiche l'erreur précise pour débogage
+      console.error('❌ Erreur:', JSON.stringify(body));
+      expect(r.status).to.equal(201); 
+  }

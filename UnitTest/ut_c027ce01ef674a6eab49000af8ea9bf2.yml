@@ -1,0 +1,60 @@
+_id: ut_c027ce01ef674a6eab49000af8ea9bf2
+type: UnitTest
+parentId: uts_a8fc549f383b40729012c328fcd1f855
+modified: 1780049429255
+created: 1779976641605
+requestId: req_5bac1496687b403eba0ee97b202e3068
+name: nr-full_create-plan
+code: |-
+  // [
+  //   {
+  //     "id": 19,
+  //     "count": 1
+  //   }
+  // ]
+
+  // ======================================================
+  // 1. PRÉPARATION DES VARIABLES
+  // PATH
+  const path = `/api/projects/${global.projectid}/plan`;
+  console.log('📍 Chemin:', path);
+
+  // ======================================================
+  // 2. DÉFINITION DU BODY
+  const bodyStr= JSON.stringify([{
+  	id: 19,
+  	count: 1
+  }]);
+  console.log('📦 Body envoyé:', bodyStr);
+  const contentLength = bodyStr ? Buffer.byteLength(bodyStr) : 0;
+
+  // ======================================================
+  // 3. EXÉCUTION
+  const r = await global.httpsRequest(
+  	global.baseurl,
+  	path,
+  	{
+  		method: 'POST',
+  		headers: {
+  			'Content-Type': 'application/json',
+  			'Authorization': `Bearer ${global.accessToken}`,
+  			'Content-Length': contentLength
+  		}
+  	},
+  	bodyStr
+  );
+  console.log('🔢 Status:', r.status);
+  const body = JSON.parse(r.data);
+  console.log('📥 Response:', JSON.stringify(body, null, 2));
+
+  // ======================================================
+  // 4. ASSERTION
+  if (r.status === 201 && body.id) {
+      global.planid = body.id;
+  		console.log('✅ Planid:', global.planid);
+      expect(r.status).to.equal(201);
+  } else {
+      // Affiche l'erreur précise pour débogage
+      console.error('❌ Erreur:', JSON.stringify(body));
+      expect(r.status).to.equal(201); 
+  }

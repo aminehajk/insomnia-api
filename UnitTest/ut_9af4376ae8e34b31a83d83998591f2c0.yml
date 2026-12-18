@@ -1,0 +1,68 @@
+_id: ut_9af4376ae8e34b31a83d83998591f2c0
+type: UnitTest
+parentId: uts_8ea50c6d288c45b88ce292fdb9920982
+modified: 1781856086198
+created: 1781792443496
+requestId: null
+name: GET Existing Teams
+code: >-
+  // ======================================================
+
+  // 1. PRÉPARATION DES VARIABLES
+
+  // PATH
+
+  const path = `/api/admin/teams/`;
+
+  console.log('📍 Chemin:', path);
+
+
+  // ======================================================
+
+  // 2. DÉFINITION DU BODY
+
+  const bodyStr= null;
+
+  console.log('📦 Body envoyé:', bodyStr);
+
+  const contentLength = bodyStr ? Buffer.byteLength(bodyStr) : 0;
+
+
+  // ======================================================
+
+  // 3. EXÉCUTION
+
+  const r = await global.httpsRequest(
+  	global.baseurl,
+  	path,
+  	{
+  		method: 'GET',
+  		headers: {
+  			'Content-Type': 'application/json',
+  			'Authorization': `Bearer ${global.accessToken}`,
+  			'Content-Length': contentLength
+  		}
+  	},
+  	bodyStr
+  );
+
+  console.log('🔢 Status:', r.status);
+
+  const body = JSON.parse(r.data);
+
+  //console.log('📥 Response:', JSON.stringify(body, null, 2));
+
+
+  // ======================================================
+
+  // 4. ASSERTION
+
+  if (r.status === 200 && body) {
+  		global.existing_teams=body;
+  		console.log('✅ Teams récupérées. Quantité:', Array.isArray(body) ? body.length : 'Objet');
+      console.log('📝 Détail:', JSON.stringify(body, null, 2));
+  } else {
+      // Affiche l'erreur précise pour débogage
+      console.error('❌ Erreur:', JSON.stringify(body));
+      expect(r.status).to.equal(200); 
+  }

@@ -1,0 +1,50 @@
+_id: ut_5581e6db12084859a3a6c27298e5ab05
+type: UnitTest
+parentId: uts_a8fc549f383b40729012c328fcd1f855
+modified: 1781686458892
+created: 1779976748793
+requestId: req_92ae4872a9c84071b49814a2fa0de9ed
+name: nr-full_get-inputform
+code: |-
+  // ======================================================
+  // 1. PRÉPARATION DES VARIABLES
+  // PATH
+  const path = `/api/projects/plan/artifact/${global.artifactid}/form`;
+  console.log('📍 Chemin:', path);
+
+  // ======================================================
+  // 2. DÉFINITION DU BODY
+  const bodyStr= null;
+  console.log('📦 Body envoyé:', bodyStr);
+  const contentLength = bodyStr ? Buffer.byteLength(bodyStr) : 0;
+
+  // ======================================================
+  // 3. EXÉCUTION
+  const r = await global.httpsRequest(
+  	global.baseurl,
+  	path,
+  	{
+  		method: 'GET',
+  		headers: {
+  			'Content-Type': 'application/json',
+  			'Authorization': `Bearer ${global.accessToken}`,
+  			'Content-Length': contentLength
+  		}
+  	},
+  	bodyStr
+  );
+  console.log('🔢 Status:', r.status);
+  const body = JSON.parse(r.data);
+  console.log('📥 Response:', JSON.stringify(body, null, 2));
+
+  // ======================================================
+  // 4. ASSERTION
+  if (r.status === 200 && body.id) {
+      global.prefix = global.extractPrefix(body);
+  		console.log('✅ Prefix:', global.prefix);
+      expect(r.status).to.equal(200);
+  } else {
+      // Affiche l'erreur précise pour débogage
+      console.error('❌ Erreur:', JSON.stringify(body));
+      expect(r.status).to.equal(200); 
+  }

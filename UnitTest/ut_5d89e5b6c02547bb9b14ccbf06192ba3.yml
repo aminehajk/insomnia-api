@@ -1,0 +1,202 @@
+_id: ut_5d89e5b6c02547bb9b14ccbf06192ba3
+type: UnitTest
+parentId: uts_8ea50c6d288c45b88ce292fdb9920982
+modified: 1781855998516
+created: 1781796544941
+requestId: null
+name: POST Robins
+code: >-
+  // ======================================================
+
+  // 1. PRÉPARATION DES VARIABLES
+
+  const robins = [
+
+  //    {"code":"JIJI", "description":"blabla bla", "team":"3P30"},
+
+  //    {"code":"JOJO", "description":"blabla bla", "team":"3P40"},
+
+  //   {"code":"JAJA", "description":"blabla bla", "team":"3P40"}
+     {"code":"ACID", "desc":"Ansible Configuration and Internal Developments", "team":"3P30"},
+     {"code":"CMPA", "desc":"Cloud Managed Platform Architecture", "team":"3P30"},
+     {"code":"CMPE", "desc":"Cloud Management Portal Engine	Active", "team":"3P30"},
+     {"code":"CRIS", "desc":"Cloud Registered Infrastructure Services", "team":"3P30"},
+     {"code":"HCLI", "desc":"Hashicorp Terraform Enterprise", "team":"3P30"},
+     {"code":"HCLT", "desc":"Hashicorp Configuration Language Tools", "team":"3P30"},
+     {"code":"IRIS", "desc":"Intern Realm Identity Service", "team":"3P30"},
+     {"code":"KAIO", "desc":"Key Assets Inventory Overview", "team":"3P30"},
+     {"code":"MAIS", "desc":"Microsoft Azure Infrastructure Services", "team":"3P30"},
+     {"code":"PACE", "desc":"Plateform Asset Catography Export", "team":"3P30"},
+     {"code":"PAKR", "desc":"Packer automated image build", "team":"3P30"},
+     {"code":"RALF", "desc":"Ansible Automation Plateform front API", "team":"3P30"},
+     {"code":"TAZR", "desc":"Tanzu Area Zero Risk", "team":"3P30"},
+     {"code":"TOWR", "desc":"Redhat Ansible Automation Plateform", "team":"3P30"},
+     {"code":"VANO", "desc":"Aria Automation and Orchestrator", "team":"3P30"},
+     {"code":"WARP", "desc":"Wide Agnostic Registry Proxy", "team":"3P30"},
+
+     {"code":"DOOM", "desc":"Disitributed Operator for firewall Object and Matrix management", "team":"3P10"},
+     {"code":"DUKE", "desc":"Database of Universal security assets using Key-value Extensibilty", "team":"3P10"},
+     {"code":"LEIA", "desc":"Lightweight Engine for IP addresses Assignments (LEIA)", "team":"3P10"},
+     {"code":"LOKI", "desc":"Loadbalancer Orchestrator for Key infrastructures (LOKI)", "team":"3P10"},
+     {"code":"VEGA", "desc":"Virtual Engine for Global Alerting", "team":"3P10"},
+     {"code":"VIPR", "desc":"VCloud Infrastructure Plateforme Resources", "team":"3P10"},
+     {"code":"VNOM", "desc":"VCloud Network Operations Management", "team":"3P10"},
+     {"code":"VPAF", "desc":"VCloud Plateform Activities Followup", "team":"3P10"},
+
+     {"code":"CAID", "desc":"Cloud Assistive and Internal Tools Developpements", "team":"3P20"},
+     {"code":"CAKE", "desc":"Cloud Application Kit Example", "team":"3P20"},
+     {"code":"CAPS", "desc":"Cloud Application Projects Support", "team":"3P20"},
+     {"code":"CASE", "desc":"Cloud Application Services Exposure", "team":"3P20"},
+     {"code":"CLIM", "desc":"Cloud application base images", "team":"3P20"},
+     {"code":"CLPS", "desc":"Cloud Persistent Storage", "team":"3P20"},
+     {"code":"CONF", "desc":"Cloud Operations Native Factory", "team":"3P20"},
+     {"code":"DRED", "desc":"A REST API for security diagnostics", "team":"3P20"},
+     {"code":"DRIK", "desc":"Détection et Évaluation des Roles and Rolebindings par Inspection des Clusters Kubernetes", "team":"3P20"},
+     {"code":"HELM", "desc":"Container deployment", "team":"3P20"},
+     {"code":"K8SA", "desc":"Kubernetes Automation", "team":"3P20"},
+     {"code":"LEGO", "desc":"Développement go pour la plateforme cloud", "team":"3P20"},
+     {"code":"MEUH", "desc":"Rancher Multi-Environment Unified Hosting", "team":"3P20"},
+     {"code":"RACM", "desc":"RedHat Advanced Cluster Management", "team":"3P20"},
+     {"code":"RACS", "desc":"RedHat Advanced Cluster Security", "team":"3P20"},
+     {"code":"RIFF", "desc":"Référentiels et inventaires avec reprise rapide", "team":"3P20"},
+     {"code":"ROCP", "desc":"Infrastructure RedHAT OpenSHIFT Container Platform", "team":"3P20"},
+
+     {"code":"CASS", "desc":"CP4D Watson Assistant, STT", "team":"3P40"},
+     {"code":"CP4D", "desc":"IBM Cloud Pack For Data", "team":"3P40"},
+     {"code":"CPUB", "desc":"Outillage publication documents", "team":"3P40"},
+     {"code":"CTAI", "desc":"WatsonX.Gov WatsonX.Ai", "team":"3P40"},
+     {"code":"GRID", "desc":"Gestion de la solution Data Grid", "team":"3P40"},
+     {"code":"KFKA", "desc":"Message Broker KAFKA", "team":"3P40"},
+     {"code":"RHAI", "desc":"RED HAT OPEN SHIFT AI", "team":"3P40"},
+     {"code":"RHDS", "desc":"Red Hat Dev Space IDE en ligne", "team":"3P40"},
+     {"code":"SVRL", "desc":"Red Hat OpenShift Serverless", "team":"3P40"},
+     {"code":"VOLT", "desc":"HashiCorp Vault Credentials Manager", "team":"3P40"},
+
+     {"code":"CAGE", "desc":"Cloud API Gateway Exposure", "team":"3P50"},
+     {"code":"CAST", "desc":"Cloud Application Supervision and Monitoring Tools", "team":"3P50"},
+     {"code":"CTEL", "desc":"Infrastructure Opentelemetry Cloud et stockage de traces distribuées", "team":"3P50"},
+     {"code":"DYNA", "desc":"Plateforme d'observabilité Dynatrace", "team":"3P50"},
+     {"code":"FOPS", "desc":"Financier des Opérations", "team":"3P50"},
+  ]
+
+  // ------------------------------------------------------
+
+  const path = `/api/admin/robins/`;
+
+  console.log('📍 Chemin:', path);
+
+
+  const existingRobins = global.existing_robins;
+
+  const itemsToInsert = robins || []; // Récupère les items depuis Insomnia (JSON global ou variable)
+
+  const results = [];
+
+
+  // Fonction utilitaire pour déterminer le statut initial (406 si existe, 201 si non)
+
+  function checkExistence(item) {
+      return existingRobins.some(r => r.name === item.code);
+  }
+
+  function wasAlreadyKnown(item) {
+      return existingRobins.some(r => r.name === item.code);
+  }
+
+  // ======================================================
+
+  // 2. DÉFINITION DU BODY
+
+  console.log(`📦 Nombre d'items à insérer: ${itemsToInsert.length}`);
+
+
+  // ======================================================
+
+  // 3. EXÉCUTION (Boucle sur les items)
+
+  for (const [index, item] of itemsToInsert.entries()) {
+      console.log(`\n🔹 Insertion #${index + 1}: ${item.code}`);
+      
+      // Construction du body
+      const bodyObj = {
+          name: item.code,
+          description: item.desc,
+          astro_team_name: item.team
+      };
+      
+      const bodyStr = JSON.stringify(bodyObj);
+      const contentLength = Buffer.byteLength(bodyStr);
+      
+      // Appel API
+      const r = await global.httpsRequest(
+          global.baseurl,
+          path,
+          {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${global.accessToken}`,
+                  'Content-Length': contentLength
+              }
+          },
+          bodyStr
+      );
+      
+      const body = r.data ? JSON.parse(r.data) : {};
+      
+      // Log détaillé
+      console.log(`🔢 Status: ${r.status}`);
+      console.log('📥 Response:', JSON.stringify(body, null, 2));
+      
+      // LOGIQUE DE PASSAGE : 201 (OK) OU 406 (Déjà là = OK)
+      const isSuccess = r.status === 201 || r.status === 406;
+      const reason = isSuccess ? (r.status === 201 ? 'Créé' : 'Déjà existant') : 'Inconnu';
+      
+      results.push({
+          index,
+          code: item.code,
+          status: r.status,
+          passed: isSuccess,
+          reason,
+          body
+      });
+  }
+
+
+  // ======================================================
+
+  // 4. ASSERTION GLOBALE
+
+  const total = results.length;
+
+  const passed = results.filter(r => r.passed).length;
+
+  const failed = results.filter(r => !r.passed).length;
+
+
+  console.log(`\n========================================`);
+
+  console.log(`🏁 Résultats du test: ${passed}/${total} réussis`);
+
+  console.log(`========================================\n`);
+
+
+  results.forEach(r => {
+      const statusIcon = r.passed ? '✅' : '❌';
+      console.log(`${statusIcon} #${r.index + 1} ${r.code} - ${r.reason}`);
+      if (!r.passed) {
+          console.log(`   Réponse: ${JSON.stringify(r.body)}`);
+      }
+  });
+
+
+  // Assertion finale globale
+
+  if (failed === 0 && total > 0) {
+      console.log('✅ Tous les insertions ont réussi (créés ou existants) !');
+      // On ne vérifie pas le statut exact, juste que le count match
+      expect(results.length).to.equal(passed); 
+  } else {
+      console.error(`❌ ${failed} insertion(s) ont échoué sur ${total}`);
+      expect(passed).to.equal(total);
+  }
