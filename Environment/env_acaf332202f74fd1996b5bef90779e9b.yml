@@ -1,0 +1,16 @@
+_id: env_acaf332202f74fd1996b5bef90779e9b
+type: Environment
+parentId: env_faba5bd36efadc66563db7e3a364785fde6462b0
+modified: 1773025835071
+created: 1773025815512
+name: sprd
+data:
+  region: s
+  stage: prd
+dataPropertyOrder:
+  "&":
+    - region
+    - stage
+color: null
+isPrivate: false
+metaSortKey: 1773025815512

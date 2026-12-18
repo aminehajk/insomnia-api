@@ -1,0 +1,16 @@
+_id: env_a63639aa378c4b47a44ab37455c5024e
+type: Environment
+parentId: env_faba5bd36efadc66563db7e3a364785fde6462b0
+modified: 1779373181855
+created: 1768968959855
+name: dsit
+data:
+  region: d
+  stage: sit
+dataPropertyOrder:
+  "&":
+    - region
+    - stage
+color: null
+isPrivate: false
+metaSortKey: 1768968959856

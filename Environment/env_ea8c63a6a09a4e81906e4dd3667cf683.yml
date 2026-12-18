@@ -1,0 +1,16 @@
+_id: env_ea8c63a6a09a4e81906e4dd3667cf683
+type: Environment
+parentId: env_faba5bd36efadc66563db7e3a364785fde6462b0
+modified: 1773025813166
+created: 1773025785790
+name: duat
+data:
+  region: d
+  stage: uat
+dataPropertyOrder:
+  "&":
+    - region
+    - stage
+color: null
+isPrivate: false
+metaSortKey: 1773025785790

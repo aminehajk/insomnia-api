@@ -1,0 +1,44 @@
+_id: env_faba5bd36efadc66563db7e3a364785fde6462b0
+type: Environment
+parentId: wrk_a54f860e5bbd49479ccbe7f8ff86039f
+modified: 1779379466394
+created: 1768924727113
+name: Base environment
+data:
+  protocol: https
+  region: ""
+  stage: ""
+  stack: "{{ _.region }}{{ _.stage }}"
+  cluster: 0it11c
+  cluster_url: "{{ _.stack }}-{{cluster}}-000.cloud.cm-cic.fr"
+  clientId: app-oidc
+  clientSecret: 8b07d66c-abf2-40bb-834b-15fe502eebef
+  scope: openid ei-scope
+  authUrl: "{{protocol}}://rhbk.r-rsso.idp.{{ _.cluster_url
+    }}/realms/APPS/protocol/openid-connect/auth"
+  accessTokenUrl: "{{ _.protocol }}://rhbk.r-rsso.idp.{{ _.cluster_url
+    }}/realms/APPS/protocol/openid-connect/token"
+  base_path: /api
+  base_url: "{{ _.protocol }}://cmpe-r-cmpe.apps.{{ _.cluster_url }}{{ _.base_path }}"
+  uname: persoid
+  upwd: password
+dataPropertyOrder:
+  "&":
+    - protocol
+    - region
+    - stage
+    - stack
+    - cluster
+    - cluster_url
+    - clientId
+    - clientSecret
+    - scope
+    - authUrl
+    - accessTokenUrl
+    - base_path
+    - base_url
+    - uname
+    - upwd
+color: null
+isPrivate: false
+metaSortKey: 1768924727113
