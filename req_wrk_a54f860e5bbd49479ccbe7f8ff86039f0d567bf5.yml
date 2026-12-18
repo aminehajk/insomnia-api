@@ -1,0 +1,37 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f0d567bf5
+type: Request
+parentId: fld_94a77b5a70e64c71b0bfea050c832220
+modified: 1781860484396
+created: 1768924722597
+url: "{{ base_url }}/admin/terraform/{{ stage }}/projects/{{ project_id }}"
+name: "[ADMIN] Update Project"
+description: ""
+method: PATCH
+body:
+  mimeType: application/json
+  text: |-
+    {
+      "name": null,
+      "description": null
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 5099.9755859375
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

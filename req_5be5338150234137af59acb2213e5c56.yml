@@ -1,0 +1,40 @@
+_id: req_5be5338150234137af59acb2213e5c56
+type: Request
+parentId: wrk_a54f860e5bbd49479ccbe7f8ff86039f
+modified: 1779982213887
+created: 1769009222839
+url: "{{ base_url }}/projects/49/plan"
+name: Bootstrap - Create Plan
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: |-
+    [
+      {
+        "id": 19,
+        "count": 1
+      }
+    ]
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+    id: pair_2307a82d32074c239e75b66e9dea08e6
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: -18.75
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

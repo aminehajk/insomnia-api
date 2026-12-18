@@ -1,0 +1,29 @@
+_id: req_3e0f9520652144989ff8e83176a6ded4
+type: Request
+parentId: fld_3a52d8dde86a40b08960b3929ec84272
+modified: 1779975812862
+created: 1779975794315
+url: "{{ base_url }}/projects/plan/artifact/97/validate"
+name: TestSuite - Validate Artifact - VALIDATE
+description: ""
+method: POST
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+metaSortKey: -889683083276.5
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

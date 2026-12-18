@@ -1,0 +1,29 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f0cb3292b
+type: Request
+parentId: fld_91179d0ed0e14265a4b9e52e07d0bfa3
+modified: 1779984076611
+created: 1768924723836
+url: "{{ base_url }}/admin/services/17/teams"
+name: "[ADMIN] Get Service Teams"
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 3549.21875
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

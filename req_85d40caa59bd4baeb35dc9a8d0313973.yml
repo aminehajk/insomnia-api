@@ -1,0 +1,49 @@
+_id: req_85d40caa59bd4baeb35dc9a8d0313973
+type: Request
+parentId: fld_3a52d8dde86a40b08960b3929ec84272
+modified: 1779373553776
+created: 1779371305973
+url: "{{ _.accessTokenUrl }}"
+name: TestSuite -- gettoken
+description: ""
+method: POST
+body:
+  mimeType: application/x-www-form-urlencoded
+  params:
+    - id: pair_efa370a321f444f3b087b82818b269b8
+      name: grant_type
+      value: password
+      description: ""
+    - id: pair_138df089aef14a81af38b52829dd7f51
+      name: client_id
+      value: "{{ _.clientId }}"
+      description: ""
+    - id: pair_025f5fc1d6934472ab9c95291635b66e
+      name: client_secret
+      value: "{{ _.clientSecret }}"
+      description: ""
+    - id: pair_20b4d9c65e854627b97913c6a581f177
+      name: scope
+      value: "{{ _.scope }}"
+      description: ""
+    - id: pair_a598aee08a894b51bc727a18e214377c
+      name: username
+      value: "{{ _.uname }}"
+      description: ""
+    - id: pair_0b3e59d341e84702b043e6a11b9cfb1d
+      name: password
+      value: "{{ _.upwd }}"
+      description: ""
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/x-www-form-urlencoded
+authentication: {}
+metaSortKey: -1779371305973
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

@@ -1,0 +1,38 @@
+_id: req_b03ad6796c194e73b481e68d5de8c2eb
+type: Request
+parentId: fld_7cb82f72f9844c53a2d2d6c9479c2799
+modified: 1781684054757
+created: 1781684050296
+url: "{{ base_url }}/robins/context"
+name: Fetch Robin Applications context
+description: ""
+method: GET
+body: {}
+parameters:
+  - name: team
+    disabled: true
+    value: "null"
+  - name: page_number
+    disabled: true
+    value: "1"
+  - name: page_size
+    disabled: true
+    value: "20"
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 11125
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

@@ -1,0 +1,29 @@
+_id: req_e61455a8bf8d4320868be20aff4a2798
+type: Request
+parentId: wrk_a54f860e5bbd49479ccbe7f8ff86039f
+modified: 1774970992221
+created: 1769009315284
+url: "{{ base_url }}/projects/plan/artifact/97/validate"
+name: Bootstrap - Validate Artifact - VALIDATE
+description: ""
+method: POST
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+metaSortKey: -6.25
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

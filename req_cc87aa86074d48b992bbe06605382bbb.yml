@@ -1,0 +1,29 @@
+_id: req_cc87aa86074d48b992bbe06605382bbb
+type: Request
+parentId: wrk_a54f860e5bbd49479ccbe7f8ff86039f
+modified: 1780857051646
+created: 1769009340086
+url: "{{ base_url }}/projects/plan/artifact/133/runs/SDEV/"
+name: Bootstrap - Deploy
+description: ""
+method: POST
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: -3.125
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

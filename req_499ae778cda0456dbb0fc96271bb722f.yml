@@ -1,0 +1,29 @@
+_id: req_499ae778cda0456dbb0fc96271bb722f
+type: Request
+parentId: fld_3a52d8dde86a40b08960b3929ec84272
+modified: 1779983472639
+created: 1779975686884
+url: "{{ base_url }}/projects/plan/87/build"
+name: TestSuite -- Build Artifact
+description: ""
+method: POST
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  redirectUrl: localhost
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  scope: "{{ _.scope }}"
+metaSortKey: -889683083301.5
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

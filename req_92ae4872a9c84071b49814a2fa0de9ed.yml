@@ -1,0 +1,29 @@
+_id: req_92ae4872a9c84071b49814a2fa0de9ed
+type: Request
+parentId: fld_3a52d8dde86a40b08960b3929ec84272
+modified: 1780036675869
+created: 1780036641840
+url: "{{ base_url }}/projects/plan/artifact/{{artifactid}}/form"
+name: TestSuite -- Get Artifact Form
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: -889683083295.25
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

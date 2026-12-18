@@ -1,0 +1,37 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f4e92fe4e
+type: Request
+parentId: fld_72d6b401756d49dc94a206494f296f44
+modified: 1780587860205
+created: 1768924721706
+url: "{{ base_url }}/projects/22/plans"
+name: Fetch Plans
+description: ""
+method: GET
+body: {}
+parameters:
+  - name: page_number
+    disabled: true
+    value: "1"
+    id: pair_a80bdb00aee3446da64a67b26b312472
+  - name: page_size
+    disabled: true
+    value: "20"
+    id: pair_a7d53b4e74ef4472bc6384f5403a3916
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 8150
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

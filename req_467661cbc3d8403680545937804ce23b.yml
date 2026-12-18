@@ -1,0 +1,29 @@
+_id: req_467661cbc3d8403680545937804ce23b
+type: Request
+parentId: fld_1000edc5b4904b44b86aa28a13faa109
+modified: 1780995631391
+created: 1780995522408
+url: "{{ base_url }}/openapi.json"
+name: Get Swagger
+description: ""
+method: GET
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 10612.5
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

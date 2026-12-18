@@ -1,0 +1,35 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f0d931654
+type: Request
+parentId: fld_7cb82f72f9844c53a2d2d6c9479c2799
+modified: 1781528729278
+created: 1768924719445
+url: "{{ base_url }}/teams/"
+name: Fetch Teams
+description: ""
+method: GET
+body: {}
+parameters:
+  - name: page_number
+    disabled: true
+    value: "1"
+  - name: page_size
+    disabled: true
+    value: "20"
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 11200
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

@@ -1,0 +1,45 @@
+_id: req_6359ce1bfe784659a5fc09b7e59ccb0b
+type: Request
+parentId: fld_3a52d8dde86a40b08960b3929ec84272
+modified: 1779977914155
+created: 1779977905506
+url: "{{ base_url }}/projects/"
+name: TestSuite -- Create Project
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: >-
+    {
+      "type": "APP",
+      "suffix": "Test_prj_003",
+      "description": "Test prj 003",
+      "administration_group": "ADMIN_3P30",
+    	"distribution_list": "ldeidpptec3p30", 
+      "ad_organizational_unit": "OU=SERVERS,OU=CATALOG-CLOUD,OU=SYSTEME,DC=CM-CIC,DC=FR",
+      "ci_service_account": "EI_CICD_VANO",
+    	"responsible_team_name": "3P40",
+      "responsible_robin_name": "CMPE"
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+    id: pair_1f7cf375453c4b6392affe12da866683
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: -889683083320.25
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

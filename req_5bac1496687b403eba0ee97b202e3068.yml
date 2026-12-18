@@ -1,0 +1,40 @@
+_id: req_5bac1496687b403eba0ee97b202e3068
+type: Request
+parentId: fld_3a52d8dde86a40b08960b3929ec84272
+modified: 1779982253680
+created: 1779975461986
+url: "{{ base_url }}/projects/49/plan"
+name: TestSuite -- Create Plan
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: |-
+    [
+      {
+        "id": 19,
+        "count": 1
+      }
+    ]
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+    id: pair_2307a82d32074c239e75b66e9dea08e6
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: -889683083314
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

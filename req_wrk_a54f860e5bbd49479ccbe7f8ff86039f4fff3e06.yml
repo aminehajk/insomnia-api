@@ -1,0 +1,45 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f4fff3e06
+type: Request
+parentId: fld_01d814539c934f998682c9859dc369fa
+modified: 1780762077674
+created: 1768924721892
+url: "{{ base_url }}/projects/"
+name: Create Project
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: >-
+    {
+      "type": "DEVSERVER",
+      "suffix": "TST_Inso_robin",
+      "description": "Test prj 003",
+      "administration_group": "ADMIN_3P30123456789132456789123456",
+    	"distribution_list": "ldeidpptec3p30withextralongcharsforbugfixtesting", 
+      "ad_organizational_unit": "OU=SERVERS,OU=CATALOG-CLOUD,OU=SYSTEME,DC=CM-CIC,DC=FR",
+      "ci_service_account": "EI_CICD_VANO",
+    		"responsible_team_name": "3P30",
+      "responsible_robin_name": "CMPE"
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+    id: pair_1f7cf375453c4b6392affe12da866683
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 7462.5
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

@@ -1,0 +1,29 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f5bcb3aa0
+type: Request
+parentId: fld_72d5dd3ee5934c8db5bbdcddd3d9e03e
+modified: 1769699484934
+created: 1768924720919
+url: "{{ base_url }}/projects/plan/artifact/{{ artifact_id }}/validate"
+name: Validate Artifact
+description: ""
+method: POST
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+metaSortKey: 7910.9375
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

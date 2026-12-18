@@ -1,0 +1,29 @@
+_id: req_510593211d2f4dd493018210475dd8fa
+type: Request
+parentId: fld_3a52d8dde86a40b08960b3929ec84272
+modified: 1779975807380
+created: 1779975801595
+url: "{{ base_url }}/projects/plan/artifact/97/runs/SDEV/"
+name: TestSuite - Deploy
+description: ""
+method: POST
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: -889683083251.5
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

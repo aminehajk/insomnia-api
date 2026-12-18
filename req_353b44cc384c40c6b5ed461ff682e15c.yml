@@ -1,0 +1,70 @@
+_id: req_353b44cc384c40c6b5ed461ff682e15c
+type: Request
+parentId: fld_3a52d8dde86a40b08960b3929ec84272
+modified: 1779976584058
+created: 1779975786643
+url: "{{ base_url }}/projects/plan/artifact/97/create/SSIT"
+name: TestSuite -- Create Artifact Archive [BUILD]
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: |-
+    {
+    "rhel9_0-deployment_name" : "test-ssit-090403", 
+    "rhel9_0-project" : "r-vano", 
+    "rhel9_0-deployment_description" : "", 
+    "rhel9_0-justification" : "RU000000", 
+    "rhel9_0-generaldata" : {
+      "app_team": "3P30",
+      "app_robin": "VANO",
+      "iac_project_name": "test_jhs_090403"
+    }, 
+    "rhel9_0-cpu" : "2", 
+    "rhel9_0-ram" : "4",  
+    "rhel9_0-image" : "rhel9", 
+    "rhel9_0-suffix" : "cmpe090403", 
+    "rhel9_0-vmdesc" : "ssit 0904-003", 
+    "rhel9_0-perimeter" : "bank", 
+    "rhel9_0-zone" : "02_lin##02_vano_intranet", 
+    "rhel9_0-az" : "stretch", 
+    "rhel9_0-subzone" : "", 
+    "rhel9_0-exposition" : "intranet", 
+    "rhel9_0-isolation" : "null", 
+    "rhel9_0-ip_address" : "", 
+    "rhel9_0-storage_type" : "default", 
+    "rhel9_0-storage_policy" : "", 
+    "rhel9_0-storage_size" : 50, 
+    "rhel9_0-tags" : [], 
+    "rhel9_0-bigfix" : "BIGFIX-3o30-push-manually", 
+    "rhel9_0-bem" : "no supervision", 
+    "rhel9_0-sla" : "none", 
+    "rhel9_0-region_origin" : "", 
+    "rhel9_0-placement_type" : "", 
+    "rhel9_0-placement_strategy" : "", 
+    "rhel9_0-location_criteria" : [], 
+    "rhel9_0-connectivity_criteria" : [], 
+    "rhel9_0-storage_criteria" : [] 
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+    id: pair_fac7a22766be405f8a835511313aac95
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+metaSortKey: -889683083289
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

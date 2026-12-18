@@ -1,0 +1,39 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f6d2d8844
+type: Request
+parentId: fld_72d6b401756d49dc94a206494f296f44
+modified: 1769009244041
+created: 1768924721710
+url: "{{ base_url }}/projects/22/plan"
+name: Create Plan
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: |-
+    [
+      {
+        "id": 17,
+        "count": 1
+      }
+    ]
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+    id: pair_2307a82d32074c239e75b66e9dea08e6
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+metaSortKey: 8100
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

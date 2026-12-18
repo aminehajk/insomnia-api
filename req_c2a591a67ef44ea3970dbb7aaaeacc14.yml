@@ -1,0 +1,39 @@
+_id: req_c2a591a67ef44ea3970dbb7aaaeacc14
+type: Request
+parentId: fld_3a52d8dde86a40b08960b3929ec84272
+modified: 1779367042805
+created: 1779366194871
+url: "{{ base_url }}/admin/robins/"
+name: TestSuite -- Create Robin Application
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: |+
+    {
+    	"name":"{{ts_robin_name}}",
+    	"description":"{{ts_robin_description}}",
+    	"astro_team_name":"{{ts_robin_astroteamname}}"
+    }
+
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: -889683083326.5
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

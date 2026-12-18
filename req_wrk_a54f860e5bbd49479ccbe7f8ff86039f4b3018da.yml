@@ -1,0 +1,37 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f4b3018da
+type: Request
+parentId: fld_91179d0ed0e14265a4b9e52e07d0bfa3
+modified: 1779984035235
+created: 1768924724489
+url: "{{ base_url }}/admin/services/"
+name: "[ADMIN] Fetch Services"
+description: ""
+method: GET
+body: {}
+parameters:
+  - name: page_number
+    disabled: true
+    value: "1"
+    id: pair_8fcf3d02bd5649258a4f9ea64ea773a3
+  - name: page_size
+    disabled: true
+    value: "20"
+    id: pair_efa0ac1734b84146abdc5ffe9d61bcc1
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 3512.5
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

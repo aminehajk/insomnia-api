@@ -1,0 +1,37 @@
+_id: req_wrk_a54f860e5bbd49479ccbe7f8ff86039f4bb9c76f
+type: Request
+parentId: fld_d1f67339388e4c38bd07de98d81d6391
+modified: 1779983914454
+created: 1768924727042
+url: "{{ base_url }}/admin/allowed_teams/"
+name: "[ADMIN] Create Allowed Team"
+description: ""
+method: POST
+body:
+  mimeType: application/json
+  text: |-
+    {
+      "code": "string"
+    }
+parameters: []
+headers:
+  - name: Content-Type
+    value: application/json
+    id: pair_be95934c4ad14e8e9fd1fbe3663e3a21
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  redirectUrl: localhost
+  scope: "{{ _.scope }}"
+metaSortKey: 100
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global

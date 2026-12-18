@@ -1,0 +1,29 @@
+_id: req_9f44a924f31a4991b86c0c59aa5c2a15
+type: Request
+parentId: wrk_a54f860e5bbd49479ccbe7f8ff86039f
+modified: 1779975721398
+created: 1769009262353
+url: "{{ base_url }}/projects/plan/76/build"
+name: Bootstrap - Build Artifact
+description: ""
+method: POST
+body: {}
+parameters: []
+headers: []
+authentication:
+  type: oauth2
+  grantType: authorization_code
+  redirectUrl: localhost
+  authorizationUrl: "{{ _.authUrl }}"
+  accessTokenUrl: "{{ _.accessTokenUrl }}"
+  clientId: "{{ _.clientId }}"
+  clientSecret: "{{ _.clientSecret }}"
+  scope: "{{ _.scope }}"
+metaSortKey: -15.625
+isPrivate: false
+settingStoreCookies: true
+settingSendCookies: true
+settingDisableRenderRequestBody: false
+settingEncodeUrl: true
+settingRebuildPath: true
+settingFollowRedirects: global
